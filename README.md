@@ -40,6 +40,9 @@ According to the original framework, the following Python packages are required 
 
 * Tested with Python 2.7.X, 3.6.X, and 3.7.X.
 
+This scoring script relies on external tools (e.g., NIST `md-eval.pl`) that are not compatible with native Windows environments.  
+Running it directly on Windows may result in errors. Thus, it is highly recommended to use Linux / WSL based environments.
+
 
 III. Metrics
 ==========
@@ -162,6 +165,7 @@ For instance:
     SPEAKER audio1 1 10.710000 12.136000 <NA> <NA> speaker_2 <NA> <NA>
     SPEAKER audio1 1 22.846000 15.797000 <NA> <NA> speaker_3 <NA> <NA>
 
+or use ``tests/ref.rttm`` and ``tests/sys.rttm`` files as example.
 
 If you would like to confirm that a set of RTTM files are valid, use the
 included ``validate_rttm.py`` script. For instance, if you have RTTMs
@@ -186,6 +190,7 @@ For instance:
     audio1 1 0.000000 5957.449312
     audio2 1 0.000000 5895.241313
 
+or use ``tests/test_write.uem`` file as example.
 
 VI. References
 =========
