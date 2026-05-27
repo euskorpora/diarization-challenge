@@ -44,7 +44,7 @@ This dependencies are tested with Python 2.7.X, 3.6.X, and 3.7.X. Install them b
 pip install -r requirements.txt
 ```
 
-Main scripts rely on external tools (e.g., NIST `md-eval.pl`) that are not compatible with native Windows environments.  Running it directly on Windows may result in errors. Thus, **it is highly recommended** to use Linux / WSL based environments.
+Main scripts rely on external tools (e.g., NIST `md-eval.pl`) that are not compatible with native Windows environments. Running it directly on Windows may result in errors. Thus, **it is highly recommended** to use Linux / WSL based environments.
 
 
 III. Metrics
