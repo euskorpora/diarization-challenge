@@ -38,13 +38,13 @@ According to the original framework, the following Python packages are required 
 - intervaltree >= 3.0.0 (https://pypi.python.org/pypi/intervaltree)
 - tabulate >= 0.5.0 (https://pypi.python.org/pypi/tabulate)
 
-This dependencies are tested with Python 2.7.X, 3.6.X, and 3.7.X. Install them by running
+This dependencies are tested with Python 2.7.X, 3.6.X, and 3.7.X. Install them by running:
 
 ```
 pip install -r requirements.txt
 ```
 
-Main scripts relies on external tools (e.g., NIST `md-eval.pl`) that are not compatible with native Windows environments.  Running it directly on Windows may result in errors. Thus, **it is highly recommended** to use Linux / WSL based environments.
+Main scripts rely on external tools (e.g., NIST `md-eval.pl`) that are not compatible with native Windows environments.  Running it directly on Windows may result in errors. Thus, **it is highly recommended** to use Linux / WSL based environments.
 
 
 III. Metrics
