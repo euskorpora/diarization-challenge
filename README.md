@@ -112,12 +112,14 @@ Compared to DER, JER is generally more sensitive to speaker assignment quality a
 
 IV. Scoring
 ======
-The evaluation will calculate and report the following metrics, both overall and on a per-file basis:
+The evaluation will calculate and report the mentioned two metrics, both overall and on a per-file basis:
 
 - ``DER`` -- Diarization Error Rate (in percent)
 - ``JER`` -- Jaccard Error Rate (in percent)
 
-For each dataset partition, participants will be provided with:
+DER will serve as the primary evaluation metric and will be used for the official system ranking, while JER will be reported as a secondary metric to provide additional insight into system performance.
+
+For each dataset partition (training, validating, testing), participants will be provided with:
 
 - A folder with audio recordings in WAV format
 - A folder with reference RTTM files
@@ -167,7 +169,7 @@ For instance:
     SPEAKER audio1 1 10.710000 12.136000 <NA> <NA> speaker_2 <NA> <NA>
     SPEAKER audio1 1 22.846000 15.797000 <NA> <NA> speaker_3 <NA> <NA>
 
-or use ``tests/ref.rttm`` and ``tests/sys.rttm`` files as example.
+or use ``scorelib/tests/ref.rttm`` and ``scorelib/tests/sys.rttm`` files as example.
 
 If you would like to confirm that a set of RTTM files are valid, use the
 included ``validate_rttm.py`` script. For instance, if you have RTTMs
@@ -192,7 +194,7 @@ For instance:
     audio1 1 0.000000 5957.449312
     audio2 1 0.000000 5895.241313
 
-or use ``tests/test_write.uem`` file as example.
+or use ``scorelib/tests/test_write.uem`` file as example.
 
 VI. References
 =========
