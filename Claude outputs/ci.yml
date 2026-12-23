@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    # Linux only: scoring runs md-eval-22.pl directly (see README).
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.14"]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt pytest
+
+      - name: Run tests
+        run: python -m pytest -v
+
+      # The unit tests do not cover score.py or the collar, so run the official
+      # evaluation command on the sample files and compare the overall DER/JER.
+      - name: Check score.py with the official settings
+        shell: bash
+        run: |
+          echo "FILE1 1 0 43" > "$RUNNER_TEMP/all.uem"
+          echo "scorelib/tests/ref.rttm" > "$RUNNER_TEMP/ref.scp"
+          echo "scorelib/tests/sys.rttm" > "$RUNNER_TEMP/sys.scp"
+          python score.py -u "$RUNNER_TEMP/all.uem" --collar 0.25 \
+            -R "$RUNNER_TEMP/ref.scp" -S "$RUNNER_TEMP/sys.scp" | tee "$RUNNER_TEMP/scores.txt"
+          grep -Eq 'OVERALL.* 24\.01 +33\.25$' "$RUNNER_TEMP/scores.txt"
